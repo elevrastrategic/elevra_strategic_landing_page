@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-emerald: #50C878;
+  --color-brand-charcoal: #121212;
+  --color-brand-card: #ffffff;
+  --color-brand-border: #e2e8f0;
+  --color-brand-slate: #64748b;
+  --color-brand-bg: #f8fafc;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-blink: blink-caret .75s step-end infinite;
+  --animate-shake: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-charcoal font-sans antialiased;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { opacity: 1 }
+  50% { opacity: 0 }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-2px, 0, 0); }
+  40%, 60% { transform: translate3d(2px, 0, 0); }
+}
+
+.glass {
+  @apply bg-white/60 backdrop-blur-md border border-white/20 shadow-sm;
+}
+
+.glass-vibrant {
+  @apply bg-brand-emerald/5 backdrop-blur-xl border border-brand-emerald/10 shadow-[0_20px_50px_rgba(80,200,120,0.1)];
+}
+
+.gradient-text-vibrant {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-emerald via-emerald-500 to-blue-500;
+}
+
+.bento-card {
+  @apply bg-brand-card border border-brand-border rounded-[1.5rem] p-6 transition-all duration-500 flex flex-col justify-between overflow-hidden relative shadow-sm hover:shadow-xl hover:-translate-y-1;
+}
+
+.bento-card-vibrant {
+    @apply bg-gradient-to-br from-white to-brand-emerald/5 border border-brand-emerald/20 rounded-[1.5rem] p-6 transition-all duration-500 flex flex-col justify-between overflow-hidden relative shadow-md hover:shadow-2xl hover:-translate-y-1;
+}
+
+.bento-card:hover {
+  @apply border-brand-emerald/30 shadow-[0_0_20px_rgba(80,200,120,0.05)];
+}

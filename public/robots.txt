@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ElevraStrategic.com/sitemap.xml
