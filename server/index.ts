@@ -70,7 +70,7 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    // Production serving from dist
+    // Production serving from project dist
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
