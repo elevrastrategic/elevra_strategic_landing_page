@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server/index.ts",
-    "build": "vite build client",
-    "preview": "vite preview client",
+    "build": "vite build",
+    "preview": "vite preview",
     "clean": "rm -rf client/dist",
     "lint": "tsc --noEmit"
   },

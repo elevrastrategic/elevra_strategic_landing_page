@@ -64,14 +64,14 @@ async function startServer() {
         hmr: process.env.DISABLE_HMR !== 'true'
       },
       appType: "spa",
-      // Point Vite to the client directory
-      root: path.join(process.cwd(), 'client'),
+      // Point Vite to the root directory
+      root: process.cwd(),
       configFile: path.join(process.cwd(), 'vite.config.ts')
     });
     app.use(vite.middlewares);
   } else {
-    // Production serving from client dist
-    const distPath = path.join(process.cwd(), 'client/dist');
+    // Production serving from dist
+    const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
